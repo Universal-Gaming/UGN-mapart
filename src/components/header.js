@@ -26,6 +26,11 @@ class Header extends Component {
           <a href="https://discord.universalgaming.us/">UGN Discord</a>
           <a href="https://github.com/Universal-Gaming/UGN-mapart">UGN MapArt GitHub</a>
         </nav>
+        <div className="ugn-links" aria-label="Native app downloads">
+          <a href="https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Windows.exe">Download Windows (.exe)</a>
+          <a href="https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Android.apk">Download Android (.apk)</a>
+          <a href="https://github.com/Universal-Gaming/UGN-mapart/releases">App releases and source</a>
+        </div>
         <h3>
           <Link to={`/${![undefined, "en"].includes(this.props.countryCode) ? this.props.countryCode + "/" : ""}faq`}>
             <span className="FAQTextButton">{getLocaleString("FAQ/FAQ")}</span>
