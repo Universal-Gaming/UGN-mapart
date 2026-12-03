@@ -1,7 +1,7 @@
 import React, { Component, createRef } from "react";
 
 import Tooltip from "../tooltip";
-import MapCanvasWorker from "./workers/mapCanvas.jsworker"; // FINALLY got this to work; .js gets imported as code, anything else as URL
+
 
 import BackgroundColourModes from "./json/backgroundColourModes.json";
 import CropModes from "./json/cropModes.json";
@@ -281,13 +281,13 @@ class MapPreview extends Component {
     canvasRef_display.current.getContext("2d").putImageData(canvasImageData, 0, 0);
     this.setState({ workerProgress: 0, previewError: null });
     onMapPreviewWorker_begin();
-    const handleWorkerError = () => {
-      this.setState({ workerProgress: 0, previewError: "Map processing failed. The source preview is still available; change a setting to retry." });
+    const handleWorkerError = (event) => {
+      this.setState({ workerProgress: 0, previewError: "Map processing failed: " + (event && event.message ? event.message : "Worker could not load or execute. Change a setting to retry.") });
     };
     try {
-      this.mapCanvasWorker = new Worker(MapCanvasWorker);
+      this.mapCanvasWorker = new Worker(process.env.PUBLIC_URL + "/workers/mapCanvas.js");
     } catch (error) {
-      handleWorkerError();
+      handleWorkerError(error);
       return;
     }
     this.mapCanvasWorker.onerror = handleWorkerError;
@@ -342,7 +342,7 @@ class MapPreview extends Component {
   };
 
   componentWillUnmount() {
-    this.mapCanvasWorker.terminate();
+    if (this.mapCanvasWorker) this.mapCanvasWorker.terminate();
   }
 
   render() {
