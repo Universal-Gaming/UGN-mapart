@@ -13,6 +13,12 @@ UGN MapArt is a cosmic-themed fork of [MapartCraft](https://github.com/rebane200
 - Export NBT structures, map data and supported split ZIP downloads.
 - Use the original multilingual interface and FAQ.
 
+## Native apps
+
+[Windows portable EXE](https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Windows.exe) · [Android APK](https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Android.apk)
+
+Both packages bundle the website and processing workers locally. Windows uses Electron; Android uses WebView and saves exports to Downloads. Android requires Android 10 or later. Initial APKs are debug-signed test builds; Windows packages are unsigned. Download links become available after the native build and publication workflow succeeds. Source is available in this repository under GPL-3.0.
+
 ## Development
 
 The application uses React and runs as a static site. Use Node.js 22 and the OpenSSL legacy provider for the existing build toolchain.
