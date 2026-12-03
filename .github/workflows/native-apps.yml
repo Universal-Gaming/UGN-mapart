@@ -46,7 +46,7 @@ jobs:
           path: desktop/dist/UGN-MapArt-Windows.exe
           if-no-files-found: error
   android:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -69,6 +69,7 @@ jobs:
           cp LICENSE android/app/src/main/assets/LICENSE
           test -s android/app/src/main/assets/workers/mapCanvas.js
           test -s android/app/src/main/assets/workers/nbt.js
+      - uses: android-actions/setup-android@v3
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - working-directory: android
         run: gradle --no-daemon assembleDebug
