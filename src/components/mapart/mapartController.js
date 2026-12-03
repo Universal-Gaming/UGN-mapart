@@ -391,6 +391,13 @@ class MapartController extends Component {
   };
 
   downloadBlobFile(downloadBlob, filename) {
+    if (window.UGNAndroid && typeof window.UGNAndroid.save === "function") {
+      const reader = new FileReader();
+      reader.onload = () => window.UGNAndroid.save(filename, String(reader.result).split(",")[1]);
+      reader.onerror = () => alert("Unable to read export data.");
+      reader.readAsDataURL(downloadBlob);
+      return;
+    }
     const downloadURL = window.URL.createObjectURL(downloadBlob);
     const downloadElt = document.createElement("a");
     downloadElt.style = "display: none";
